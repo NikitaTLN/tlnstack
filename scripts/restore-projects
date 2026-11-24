@@ -43,6 +43,18 @@ done
 [ -f "$LIST" ] || { echo "restore-projects: $LIST not found" >&2; exit 1; }
 command -v gh >/dev/null || { echo "restore-projects: gh is required" >&2; exit 1; }
 
+WINDOWS=0
+case "$(uname -s 2>/dev/null || echo unknown)" in
+  MINGW*|MSYS*|CYGWIN*)
+    WINDOWS=1
+    # Deep paths in the PR worktrees go past Windows' 260 characters. This covers
+    # every git call here; keep_longpaths saves it in the repo for later ones.
+    export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.longpaths GIT_CONFIG_VALUE_0=true ;;
+esac
+keep_longpaths() {
+  if [ "$WINDOWS" = 1 ] && [ "$CHECK" = 0 ]; then git -C "$1" config core.longpaths true; fi
+}
+
 say() { printf '%-10s %s\n' "$1" "$2"; }
 fail() {
   say FAILED "$1" >&2
@@ -101,6 +113,7 @@ while IFS=$'\t' read -r -u 3 path repo base clone_args setup notes || [ -n "${pa
     fi
   fi
 
+  [ ! -e "$path/.git" ] || keep_longpaths "$path"
   run_setup "$path" "$setup"
 
   [ "$WORKTREES" = 1 ] || continue

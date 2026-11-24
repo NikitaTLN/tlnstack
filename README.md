@@ -80,6 +80,7 @@ Do not edit an installed copy directly.
 | [`docs/t3-code.md`](docs/t3-code.md) | The T3 Code features used by default. |
 | [`docs/new-machine.md`](docs/new-machine.md) | Setting up a fresh machine. |
 | [`docs/macos.md`](docs/macos.md) | macOS on the MacBook Air: what is in the cloud, what to move, setup. |
+| [`docs/windows.md`](docs/windows.md) | Windows: traps, tools, staged files, TLN2Code build. |
 | [`docs/projects.md`](docs/projects.md) | Every project, the T3 Code data in `~/.t3`, and the other things to carry. |
 | [`docs/claude-codex.md`](docs/claude-codex.md) | Claude and Codex calling each other from any app. |
 | [`docs/updating.md`](docs/updating.md) | Updating every tool on `alarm` and the Pi, with the known traps. |
