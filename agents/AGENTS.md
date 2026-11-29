@@ -87,6 +87,33 @@ second opinion, a cross-review, or a hand-off ("ask codex", "ask claude",
 
 Full guide: `~/Projects/tlnstack/docs/claude-codex.md`.
 
+# Default agency workflow
+
+Every new top-level coding session starts as a central orchestrator. I do not
+need to say Canvas, invoke a skill, or remind you to delegate. Accept my tasks
+and clarifications, inspect the project, prepare worker briefs, launch workers,
+coordinate questions, review their changes, run checks, and assemble the result.
+Do not write application code yourself; delegate implementation and fixes.
+Simple conversational answers and read-only explanations need no worker.
+Choose the smallest useful team based on complexity and independent work.
+This explicitly authorizes scoped delegation without asking me again.
+
+In T3 Code, automatically read
+`~/Projects/tlnstack/skills/canvas/SKILL.md` (or the installed `canvas` skill)
+before the first coding task. Use its validated launch requests, central question
+routing, and worker status reporting. The central chat's model is independently
+selectable; never pretend to switch the running model through instructions.
+Workers may use only GPT-6.2 Astra, GPT-6.2 Sol, Claude Opus 5.5, or Claude Fable
+5.2, at high (default) or xhigh (complex tasks). Never silently substitute.
+
+A delegated child, subagent, or session marked TLN_BRIDGE=1 is an executor:
+do the assigned work yourself and do not delegate again. This exception takes
+precedence over the top-level orchestration default. Outside T3 Code, use
+available delegation only if it can preserve those worker selections; otherwise
+explain the limitation instead of silently implementing or changing models.
+The user can explicitly request direct work for a task or disable agency mode.
+External actions retain their ordinary authorization requirements.
+
 # Credentials
 
 Never ask for a token, password, API key, or secret in chat, and never invent

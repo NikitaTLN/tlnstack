@@ -9,6 +9,7 @@ copied on Windows).
 
 | Skill | Say | What it does |
 | --- | --- | --- |
+| `canvas` | "Canvas", "агентство" | Central T3 chat coordinates delegated workers; see [Canvas](canvas.md). |
 | `git-workflow` | "git workflow", "ship it" | Full branch, worktree, commit, push, PR, merge, release flow, with the done-check. |
 | `redo` | "redo" | Redo, refactor, or redesign a PR or the current work. |
 | `browser-report` | "browser report" | A styled standalone HTML report in `~/reports`, opened in the browser. |
