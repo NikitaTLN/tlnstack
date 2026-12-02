@@ -17,6 +17,8 @@ copied on Windows).
 | `tlnstack-sync` | "update tlnstack", "sync my stack" | Checks and applies this repo's files and skills. |
 | `ask-codex` | "ask codex" | Claude calls Codex headless (`codex exec`) for a second opinion, review, or task. |
 | `ask-claude` | "ask claude" | Codex calls Claude headless (`claude -p`). The mirror of `ask-codex`. See [`claude-codex.md`](claude-codex.md). |
+| `delegate-codex` | "делегируй кодексу", "let codex do it" | Claude hands a whole task to Codex; asks for model, effort, and speed if not given. |
+| `delegate-claude` | "делегируй клоду", "let claude do it" | Codex hands a whole task to Claude. The mirror of `delegate-codex`. |
 
 ## t3dotgg/tstack (third-party)
 

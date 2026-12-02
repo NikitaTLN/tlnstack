@@ -30,7 +30,7 @@ unchanged, to every harness:
 | Path | What it is |
 | --- | --- |
 | `agents/AGENTS.md` | The canonical global instructions. |
-| `skills/` | Personal skills (`git-workflow`, `redo`, `browser-report`, `tstack-sync`, `tlnstack-sync`, `ask-codex`, `ask-claude`). |
+| `skills/` | Personal skills (`git-workflow`, `redo`, `browser-report`, `tstack-sync`, `tlnstack-sync`, `ask-codex`, `ask-claude`, `delegate-codex`, `delegate-claude`, `canvas`). |
 | `scripts/tlnstack` | The sync CLI. |
 | `scripts/tstack-sync.sh` | The third-party tstack skill sync. |
 | `scripts/bootstrap.sh` | Fresh-machine setup. |

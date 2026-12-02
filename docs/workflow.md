@@ -26,7 +26,7 @@ request / issue
   folders route through the CLI proxy on the Raspberry Pi, which is paused:
   new machines use the plain folders, signed in directly. OpenCode runs
   natively.
-- Claude and Codex call each other with the `ask-codex` / `ask-claude` skills,
+- Claude and Codex call each other with the `ask-*` / `delegate-*` skills,
   or `delegate_task` in T3 Code. See `docs/claude-codex.md`.
 - Main machine: macOS on the MacBook Air (Xcode, iOS). See `docs/macos.md`.
 - Every harness gets the same global instructions (this repo's

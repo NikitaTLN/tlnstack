@@ -51,7 +51,7 @@ Do not edit an installed copy directly.
 ## The stack
 
 - **Apps**: T3 Code, the Claude desktop app, and the Codex desktop app. Claude
-  and Codex call each other through the `ask-codex` / `ask-claude` skills. See
+  and Codex call each other through the `ask-*` (opinion) and `delegate-*` (whole task) skills. See
   [`docs/claude-codex.md`](docs/claude-codex.md).
 - **Harnesses**: Claude Code (native `~/.claude`, or hub `~/.claude-hub` through
   the CLI proxy), Codex (native `~/.codex`, or hub `~/.codex-hub`), OpenCode

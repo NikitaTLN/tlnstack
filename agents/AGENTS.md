@@ -74,6 +74,10 @@ second opinion, a cross-review, or a hand-off ("ask codex", "ask claude",
 
 - From Claude: the `ask-codex` skill. From Codex: the `ask-claude` skill. Both
   run the other CLI headless in the same repo and bring its answer back.
+- To hand a whole task to the other side ("делегируй кодексу", "let claude do
+  it"): `delegate-codex` from Claude, `delegate-claude` from Codex. The child
+  does the work end to end; the caller asks me for any model, effort, or
+  speed my prompt didn't name, then briefs, reviews, and reports.
 - In T3 Code, use `delegate_task` to the other provider instead, so the child
   shows up in T3 Code.
 - The child matches the caller's config: native by default; a hub session on
@@ -107,7 +111,9 @@ Workers may use only GPT-6.2 Astra, GPT-6.2 Sol, Claude Opus 5.5, or Claude Fabl
 5.2, at high (default) or xhigh (complex tasks). Never silently substitute.
 
 A delegated child, subagent, or session marked TLN_BRIDGE=1 is an executor:
-do the assigned work yourself and do not delegate again. This exception takes
+do the assigned work yourself and do not delegate again. When it is also
+marked TLN_SUBAGENTS=1, it may use its own harness's native subagents for
+independent parts, but still never calls the other provider. This exception takes
 precedence over the top-level orchestration default. Outside T3 Code, use
 available delegation only if it can preserve those worker selections; otherwise
 explain the limitation instead of silently implementing or changing models.

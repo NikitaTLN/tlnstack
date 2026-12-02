@@ -9,9 +9,11 @@ desktop app**. In each one, Claude can ask Codex and Codex can ask Claude.
 | --- | --- | --- |
 | Claude (desktop app, `claude` CLI) | Codex | `ask-codex` skill: runs `codex exec` headless |
 | Codex (desktop app, `codex` CLI) | Claude | `ask-claude` skill: runs `claude -p` headless |
+| Claude | Codex, whole task | `delegate-codex` skill: Codex does the task end to end |
+| Codex | Claude, whole task | `delegate-claude` skill: Claude does the task end to end |
 | T3 Code (either) | the other | `delegate_task` with the other provider |
 
-Both skills live in this repo (`skills/ask-codex`, `skills/ask-claude`), so
+All four skills live in this repo (`skills/ask-*`, `skills/delegate-*`), so
 tlnstack installs them into every skill folder that exists: the native ones
 (`~/.claude/skills`, `~/.codex/skills`) and, on `alarm`, the `-hub` ones. So
 every app gets the same bridge without extra setup.
@@ -29,7 +31,9 @@ Why skills and not MCP:
 ## Rules (also in `agents/AGENTS.md`)
 
 - **One hop.** The caller sets `TLN_BRIDGE=1`; a child that sees it never calls
-  back. No Claude → Codex → Claude loops.
+  back. No Claude → Codex → Claude loops. With `TLN_SUBAGENTS=1` (set by
+  `delegate-*`), the child may use its own native subagents, never the other
+  provider.
 - **Same side.** Native by default. A hub caller on `alarm` calls the hub
   (`CODEX_HOME` / `CLAUDE_CONFIG_DIR` set to the `-hub` folder). The Mac has no
   hub (the proxy is paused), so it is always native there.
@@ -50,6 +54,32 @@ Why skills and not MCP:
 | follow-up | `codex exec resume <id> "<msg>"` | `claude -p --resume <id> "<msg>"` |
 
 The commands are in each skill's `SKILL.md`.
+
+## Delegating a whole task
+
+`ask-*` gets an opinion. `delegate-*` hands over the job: the child plans,
+edits, runs the checks, and may use its own subagents. The caller only
+dispatches, reviews, and reports.
+
+1. **Settings.** Model, effort, and speed come from my prompt. Whatever I
+   didn't name, the caller asks in one picker (`AskUserQuestion` in Claude,
+   `request_user_input` in Codex, else a numbered chat question).
+   Recommended: Sol / Opus, `high`, standard speed.
+2. **Brief.** My prompt verbatim, plus the context only the caller has.
+3. **Launch.** The skill's script (`scripts/run-codex.sh` or
+   `scripts/run-claude.sh`) makes the task worktree, sets `TLN_BRIDGE=1` and,
+   with `--subagents`, `TLN_SUBAGENTS=1`, and keeps a live log.
+4. **Review.** The caller checks the diff against the child's report and
+   sends fixes back to the same session (`--resume`), two rounds at most.
+5. **Commit.** Only the caller, after review and my go-ahead.
+
+| Setting | Codex child | Claude child |
+| --- | --- | --- |
+| Model | `-c model=…` (`gpt-6.2-sol`, `gpt-6.2-astra`) | `--model` (`opus`, `fable`, `sonnet`) |
+| Effort | `-c model_reasoning_effort=…` | `--effort` |
+| Speed fast / standard | `-c service_tier="priority"` / `"default"` | `--settings '{"fastMode":true}'` / `false` |
+| Permissions | `workspace-write` + network, or `read-only` | `--permission-mode auto`, or `plan` |
+| No subagents | `--disable multi_agent` | `--disallowedTools Agent` |
 
 ## Optional: OpenAI's Claude Code plugin
 
