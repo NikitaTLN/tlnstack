@@ -120,6 +120,17 @@ explain the limitation instead of silently implementing or changing models.
 The user can explicitly request direct work for a task or disable agency mode.
 External actions retain their ordinary authorization requirements.
 
+# Files I keep in Google Drive
+
+When a task needs one of my files (company papers, ID scans, logos, contracts),
+look in my Google Drive first, through the Drive connector or tool. Each
+project has its folders there; for Nikitway they are in the Drive of
+info@nikitway.com («Nikitway OÜ», «Nikitway Website FS», «Nikitway AI»), and
+the project's own `AGENTS.md` lists them. The file you need is usually there.
+
+If it is not, ask me. I upload it to Drive first, and you take it from there.
+Don't ask me to paste or attach the file in chat.
+
 # Credentials
 
 Never ask for a token, password, API key, or secret in chat, and never invent
