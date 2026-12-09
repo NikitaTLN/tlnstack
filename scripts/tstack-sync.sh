@@ -1,14 +1,20 @@
 #!/usr/bin/env bash
-# Sync t3dotgg/tstack skills into Claude Code and Codex skill folders.
+# Sync third-party skills into Claude Code and Codex skill folders.
 #
 # Usage: tstack-sync.sh [--check]
 #   --check  show what would change, write nothing to the skill folders
+#
+# Sources (name, upstream, clone). Every dir under a source's skills/ is
+# installed. Two sources shipping the same skill name is an error.
 #
 # A skill is only overwritten when its installed copy still matches what the
 # last sync installed. Local edits are reported and left alone.
 set -euo pipefail
 
-REPO="${TSTACK_REPO:-$HOME/.local/share/tstack}"
+SOURCES=(
+  "tstack|https://github.com/t3dotgg/tstack|${TSTACK_REPO:-$HOME/.local/share/tstack}"
+  "unslop|https://github.com/heydamir/unslop|${UNSLOP_REPO:-$HOME/.local/share/unslop}"
+)
 STATE="${TSTACK_STATE:-$HOME/.local/state/tstack-sync}"
 TARGETS=(
   "${CLAUDE_SKILLS_DIR:-$HOME/.claude/skills}"
@@ -25,14 +31,39 @@ for arg in "$@"; do
   esac
 done
 
-if [ ! -d "$REPO/.git" ]; then
-  git clone --quiet https://github.com/t3dotgg/tstack "$REPO"
-fi
+for entry in "${SOURCES[@]}"; do
+  IFS='|' read -r sname url repo <<< "$entry"
+  if [ ! -d "$repo/.git" ]; then
+    mkdir -p "$(dirname "$repo")"
+    git clone --quiet "$url" "$repo"
+  fi
+  before=$(git -C "$repo" rev-parse --short HEAD)
+  git -C "$repo" pull --quiet --ff-only
+  after=$(git -C "$repo" rev-parse --short HEAD)
+  echo "upstream $sname: $before -> $after"
+done
 
-before=$(git -C "$REPO" rev-parse --short HEAD)
-git -C "$REPO" pull --quiet --ff-only
-after=$(git -C "$REPO" rev-parse --short HEAD)
-echo "upstream: $before -> $after"
+# Every skill dir from every source, as "name|path". Fail on a name clash
+# before anything is written.
+SKILLS=()
+seen=$'\n'
+for entry in "${SOURCES[@]}"; do
+  IFS='|' read -r sname _ repo <<< "$entry"
+  for src in "$repo"/skills/*/; do
+    [ -d "$src" ] || continue
+    name=$(basename "$src")
+    case "$seen" in
+      *$'\n'"$name|"*)
+        other=${seen#*$'\n'"$name|"}
+        other=${other%%$'\n'*}
+        echo "error: skill '$name' is shipped by both $other and $sname" >&2
+        exit 1
+        ;;
+    esac
+    seen="$seen$name|$sname"$'\n'
+    SKILLS+=("$name|$src")
+  done
+done
 
 # Linux has sha256sum; macOS has shasum. Same output format, same hashes.
 if command -v sha256sum >/dev/null 2>&1; then SHA=(sha256sum); else SHA=(shasum -a 256); fi
@@ -43,8 +74,9 @@ tree_hash() {
 
 mkdir -p "$STATE"
 
-for src in "$REPO"/skills/*/; do
-  name=$(basename "$src")
+for skill in "${SKILLS[@]}"; do
+  name=${skill%%|*}
+  src=${skill#*|}
   new=$(tree_hash "$src")
 
   for target in "${TARGETS[@]}"; do

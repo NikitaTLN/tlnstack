@@ -45,7 +45,7 @@ for each open PR. Details: [`projects.md`](projects.md).
 | --- | --- | --- |
 | tlnstack (this repo) | `NikitaTLN/tlnstack` | clone, bootstrap |
 | `onlytuz`, `t3code` (TLN2Code), `Nikitway`, `voxtype-flow`, `Textio`, `NikitaTLN`, `OD-Overlay-Website` | GitHub | `restore-projects --setup --worktrees` |
-| Third-party skills | `t3dotgg/tstack`, `mattpocock/skills` | cloned by the bootstrap |
+| Third-party skills | `t3dotgg/tstack`, `heydamir/unslop`, `mattpocock/skills` | cloned by the bootstrap |
 | Upstream T3 Code | the Raspberry Pi | already running; reach it over Tailscale |
 | Claude / ChatGPT accounts | Anthropic, OpenAI | sign in to the desktop apps |
 

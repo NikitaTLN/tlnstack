@@ -3,7 +3,7 @@
 #
 # It clones the third-party skill sources, installs the two sync scripts into
 # ~/.local/bin, then installs this repo's instructions and skills and the
-# third-party tstack skills.
+# third-party tstack and unslop skills.
 #
 # It does not install the tools themselves or the hub bearer token. See
 # docs/new-machine.md.
@@ -14,6 +14,7 @@ REPO="${TLNSTACK_REPO:-$(cd "$(dirname "$self")/.." && pwd)}"
 BIN_DIR="${TLNSTACK_BIN:-$HOME/.local/bin}"
 
 TSTACK_REPO="${TSTACK_REPO:-$HOME/.local/share/tstack}"
+UNSLOP_REPO="${UNSLOP_REPO:-$HOME/.local/share/unslop}"
 MATT_REPO="${MATT_REPO:-$HOME/.local/share/mattpocock-skills}"
 TSTACK_SYNC_DIR="${TSTACK_SYNC_DIR:-$HOME/.local/share/tstack-sync}"
 
@@ -42,6 +43,7 @@ fi
 
 log "third-party skill sources"
 clone_or_pull https://github.com/t3dotgg/tstack "$TSTACK_REPO"
+clone_or_pull https://github.com/heydamir/unslop "$UNSLOP_REPO"
 clone_or_pull https://github.com/mattpocock/skills "$MATT_REPO"
 
 log "install the sync scripts"
@@ -59,8 +61,8 @@ echo "linked  $BIN_DIR/codex-hub-catalog"
 log "install this repo's instructions and skills"
 "$REPO/scripts/tlnstack"
 
-log "install the third-party tstack skills"
-"$TSTACK_SYNC_DIR/sync.sh"
+log "install the third-party tstack and unslop skills"
+TSTACK_REPO="$TSTACK_REPO" UNSLOP_REPO="$UNSLOP_REPO" "$TSTACK_SYNC_DIR/sync.sh"
 
 log "done"
 cat <<EOF

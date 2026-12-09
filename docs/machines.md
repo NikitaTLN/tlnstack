@@ -31,6 +31,7 @@ Linux (`alarm`):
 | OpenCode global config | `~/.config/opencode/AGENTS.md` |
 | Skills | `~/.claude/skills`, `~/.claude-hub/skills`, `~/.codex/skills`, `~/.codex-hub/skills` |
 | tstack clone | `~/.local/share/tstack` |
+| unslop clone | `~/.local/share/unslop` |
 | tstack-sync | `~/.local/share/tstack-sync/sync.sh` |
 | Matt Pocock library | `~/.local/share/mattpocock-skills` |
 | tlnstack (this repo) | `~/Projects/tlnstack` |

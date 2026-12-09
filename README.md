@@ -14,7 +14,7 @@ It is a dotfiles-style repo. It tracks `main` directly, on purpose.
 | `skills/` | My personal skills, installed into every skill folder. |
 | `docs/` | The long version: workflow, git, credentials, machines, skills, T3 Code, new-machine setup. |
 | `scripts/tlnstack` | Installs and syncs the instructions and skills. |
-| `scripts/tstack-sync.sh` | Keeps the third-party `t3dotgg/tstack` skills up to date. |
+| `scripts/tstack-sync.sh` | Keeps the third-party `t3dotgg/tstack` and `heydamir/unslop` skills up to date. |
 | `scripts/bootstrap.sh` | Sets up a fresh machine in one go. |
 | `scripts/codex-hub-catalog` | Rebuilds the Codex Hub model catalog so new models appear. |
 | `projects.tsv` | Every project: repo, base branch, setup command. |
@@ -38,7 +38,7 @@ Full checklist: [`docs/new-machine.md`](docs/new-machine.md).
 tlnstack --check     # show what would change
 tlnstack             # install / update the instructions and skills
 tlnstack --capture   # pull a local edit back into this repo
-tstack-sync          # update Theo's skills from upstream
+tstack-sync          # update Theo's skills and unslop from upstream
 restore-projects --setup --worktrees   # clone and set up every project
 ```
 
@@ -60,8 +60,9 @@ Do not edit an installed copy directly.
 - **Plans**: Claude Max ($100) and ChatGPT Pro ($100).
 - **Main machine**: macOS on a MacBook Air M2, dual-booting Arch (`alarm`). See
   [`docs/macos.md`](docs/macos.md).
-- **Skills**: mine (`skills/` here), Theo's (`t3dotgg/tstack`), Matt Pocock's
-  (`mattpocock/skills`), plus the Claude plugin skills and Omarchy's.
+- **Skills**: mine (`skills/` here), Theo's (`t3dotgg/tstack`), `unslop`
+  (`heydamir/unslop`), Matt Pocock's (`mattpocock/skills`), plus the Claude
+  plugin skills and Omarchy's.
 - **Credentials**: agents use T3 Code's secret store first, never a chat ask.
   See [`docs/credentials.md`](docs/credentials.md).
 - **Git**: branch, worktree, PR, merge, release. See

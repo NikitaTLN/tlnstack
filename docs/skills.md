@@ -1,6 +1,6 @@
 # Skills
 
-Three sources, all installed into the same skill folders.
+Four sources, all installed into the same skill folders.
 
 ## Personal (this repo)
 
@@ -13,7 +13,7 @@ copied on Windows).
 | `git-workflow` | "git workflow", "ship it" | Full branch, worktree, commit, push, PR, merge, release flow, with the done-check. |
 | `redo` | "redo" | Redo, refactor, or redesign a PR or the current work. |
 | `browser-report` | "browser report" | A styled standalone HTML report in `~/reports`, opened in the browser. |
-| `tstack-sync` | "update tstack" | Checks and applies upstream `t3dotgg/tstack` updates. |
+| `tstack-sync` | "update tstack" | Checks and applies upstream `t3dotgg/tstack` and `heydamir/unslop` updates. |
 | `tlnstack-sync` | "update tlnstack", "sync my stack" | Checks and applies this repo's files and skills. |
 | `ask-codex` | "ask codex" | Claude calls Codex headless (`codex exec`) for a second opinion, review, or task. |
 | `ask-claude` | "ask claude" | Codex calls Claude headless (`claude -p`). The mirror of `ask-codex`. See [`claude-codex.md`](claude-codex.md). |
@@ -30,6 +30,19 @@ Theo's skills, cloned to `~/.local/share/tstack` and installed by `tstack-sync`.
 `file-pr` is used by default for every PR. `babysit-pr` watches one when asked.
 Personal settings for these (council members, PR style) live in
 `agents/AGENTS.md`, so the skills can be updated without losing them.
+
+## heydamir/unslop (third-party)
+
+UI de-slop skill for vibecoded UI. Cloned to `~/.local/share/unslop` and
+installed by `tstack-sync`, next to Theo's skills.
+
+| Harness | Say |
+| --- | --- |
+| Claude Code | `/unslop` |
+| Codex | `$unslop` |
+
+Its optional snapshot and story scripts need Playwright and ffmpeg in the
+target project. Licensed CC BY 4.0; credit Damir Sokolovsky.
 
 ## Matt Pocock library (third-party)
 
@@ -63,7 +76,7 @@ forcing a refresh.
 tlnstack --check     # show what would change
 tlnstack             # install / refresh (link on Linux, copy on Windows)
 tlnstack --copy      # force copies instead of links
-tstack-sync.sh --check   # check the third-party tstack skills
+tstack-sync.sh --check   # check the third-party tstack and unslop skills
 ```
 
-See `docs/new-machine.md` for installing all three sources on a fresh machine.
+See `docs/new-machine.md` for installing every source on a fresh machine.

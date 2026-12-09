@@ -44,12 +44,13 @@ It does all of this, idempotently:
 
 1. Set the global git identity if it is unset.
 2. Clone `t3dotgg/tstack` to `~/.local/share/tstack`.
-3. Clone `mattpocock/skills` to `~/.local/share/mattpocock-skills`.
-4. Install the `tstack-sync` script to `~/.local/share/tstack-sync/sync.sh`.
-5. Install `tlnstack` to `~/.local/bin/tlnstack` and `tstack-sync` to
+3. Clone `heydamir/unslop` to `~/.local/share/unslop`.
+4. Clone `mattpocock/skills` to `~/.local/share/mattpocock-skills`.
+5. Install the `tstack-sync` script to `~/.local/share/tstack-sync/sync.sh`.
+6. Install `tlnstack` to `~/.local/bin/tlnstack` and `tstack-sync` to
    `~/.local/bin/tstack-sync`.
-6. Run `tlnstack sync` to install the instructions and personal skills.
-7. Run `tstack-sync` to install Theo's skills.
+7. Run `tlnstack sync` to install the instructions and personal skills.
+8. Run `tstack-sync` to install Theo's skills and `unslop`.
 
 Make sure `~/.local/bin` is on `PATH`. Add it if the shell profile does not:
 
@@ -137,7 +138,7 @@ then on, agents call `request_secret` instead of asking in chat. See
 
 ```bash
 tlnstack --check          # every target should say current
-tstack-sync --check       # every tstack skill should say current
+tstack-sync --check       # every tstack and unslop skill should say current
 ```
 
 Then start each harness once and confirm it picks up the instructions:
