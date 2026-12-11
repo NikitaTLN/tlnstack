@@ -18,8 +18,8 @@ notifications. Worker tasks appear as child threads. The coordinator reports
 responsibility, model, effort, and status. It chooses how many workers can
 usefully run in parallel and delegates code fixes as well as initial work.
 
-Workers are limited by the request-preparation helper to GPT-6.2 Astra/Sol and
-Claude Opus 5.5/Fable 5.2, high by default or xhigh for difficult work. The helper
+Workers are limited by the request-preparation helper to GPT-6.3 Astra, GPT-6.2
+Sol, and Claude Opus 5.5/Fable 5.2, high by default or xhigh for difficult work. The helper
 validates and emits tool arguments; the skill requires using those arguments.
 This is not a server-side enforcement boundary: a direct delegate_task call can
 bypass it. There is no new graphical Canvas screen, automatic central-model

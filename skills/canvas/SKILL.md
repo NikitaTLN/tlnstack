@@ -22,7 +22,7 @@ Use only these workers:
 | Model | Provider | Normal effort | Complex work |
 | --- | --- | --- | --- |
 | gpt-6.2-sol | codex | high | xhigh |
-| gpt-6.2-astra | codex | high | xhigh |
+| gpt-6.3-astra | codex | high | xhigh |
 | claude-opus-5-5 | claudeAgent | high | xhigh |
 | claude-fable-5-2 | claudeAgent | high | xhigh |
 

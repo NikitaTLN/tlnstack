@@ -3,7 +3,7 @@ import json
 import sys
 
 MODELS = {
-    "gpt-6.2-astra": ("codex", "reasoningEffort"),
+    "gpt-6.3-astra": ("codex", "reasoningEffort"),
     "gpt-6.2-sol": ("codex", "reasoningEffort"),
     "claude-opus-5-5": ("claudeAgent", "effort"),
     "claude-fable-5-2": ("claudeAgent", "effort"),

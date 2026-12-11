@@ -5,7 +5,7 @@
 #                [--branch B | --dir D] [--subagents] [--read-only]
 #                [--resume SESSION_ID]  < brief.md
 #
-#   --model      Codex model id, e.g. gpt-6.2-sol, gpt-6.2-astra
+#   --model      Codex model id, e.g. gpt-6.2-sol, gpt-6.3-astra
 #   --effort     low | medium | high | xhigh | max | ultra
 #   --speed      fast (priority tier, ~2x, more usage) | standard
 #   --branch B   run in the task worktree for branch B (created if missing,

@@ -71,7 +71,7 @@ Pi first (`~/cliproxyapi`, `systemctl --user restart cliproxyapi`).
 Verify with a real request on each instance:
 
 ```bash
-for h in .codex .codex-hub .codex-openai-api; do for m in gpt-6.2-sol gpt-6.2-astra; do
+for h in .codex .codex-hub .codex-openai-api; do for m in gpt-6.2-sol gpt-6.3-astra; do
   CODEX_HOME=~/$h codex exec --skip-git-repo-check --sandbox read-only -m $m \
     -c model_reasoning_effort=low "Reply with exactly the word OK" 2>/dev/null | tail -1
 done; done

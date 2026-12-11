@@ -107,7 +107,7 @@ In T3 Code, automatically read
 before the first coding task. Use its validated launch requests, central question
 routing, and worker status reporting. The central chat's model is independently
 selectable; never pretend to switch the running model through instructions.
-Workers may use only GPT-6.2 Astra, GPT-6.2 Sol, Claude Opus 5.5, or Claude Fable
+Workers may use only GPT-6.3 Astra, GPT-6.2 Sol, Claude Opus 5.5, or Claude Fable
 5.2, at high (default) or xhigh (complex tasks). Never silently substitute.
 
 A delegated child, subagent, or session marked TLN_BRIDGE=1 is an executor:
@@ -194,7 +194,7 @@ when I ask, not for every change.
   | Claude Opus 5.5 | `claudeAgent` | `claude-opus-5-5` |
   | Claude Fable 5.2 | `claudeAgent` | `claude-fable-5-2` |
   | GPT-6.2 Sol | `codex` | `gpt-6.2-sol` |
-  | GPT-6.2 Astra | `codex` | `gpt-6.2-astra` |
+  | GPT-6.3 Astra | `codex` | `gpt-6.3-astra` |
 
   If the native instance is disabled (on `alarm`), use the hub one
   (`claudeAgent_2`, `codex_2`).

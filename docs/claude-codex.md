@@ -75,7 +75,7 @@ dispatches, reviews, and reports.
 
 | Setting | Codex child | Claude child |
 | --- | --- | --- |
-| Model | `-c model=…` (`gpt-6.2-sol`, `gpt-6.2-astra`) | `--model` (`opus`, `fable`, `sonnet`) |
+| Model | `-c model=…` (`gpt-6.2-sol`, `gpt-6.3-astra`) | `--model` (`opus`, `fable`, `sonnet`) |
 | Effort | `-c model_reasoning_effort=…` | `--effort` |
 | Speed fast / standard | `-c service_tier="priority"` / `"default"` | `--settings '{"fastMode":true}'` / `false` |
 | Permissions | `workspace-write` + network, or `read-only` | `--permission-mode auto`, or `plan` |

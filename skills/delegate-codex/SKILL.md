@@ -26,7 +26,7 @@ Three settings decide the run. Look for each one in the user's message first:
 
 | Setting | Values | Words that set it |
 | --- | --- | --- |
-| Model | `gpt-6.2-sol`, `gpt-6.2-astra` (others by exact id) | "sol", "astra", "gpt-6.2-…", "соль", "астра" |
+| Model | `gpt-6.2-sol`, `gpt-6.3-astra` (others by exact id) | "sol", "astra", "gpt-6.…", "соль", "астра" |
 | Effort | `low`, `medium`, `high`, `xhigh`, `max`, `ultra` | "high", "xhigh", "max effort", "на максимум", "высокое усилие" |
 | Speed | `fast` (priority tier, about 2x, uses more of the plan) or `standard` | "fast", "fast mode", "быстро", "приоритет" / "standard", "обычная скорость", "не спеша" |
 
@@ -36,7 +36,7 @@ structured question tool (in Claude Code, `AskUserQuestion`; one question per
 missing setting). Without such a tool, ask in one short message with numbered
 choices and wait. Use these choices, recommended one first:
 
-- **Model:** `GPT-6.2 Sol` (Recommended) · `GPT-6.2 Astra`
+- **Model:** `GPT-6.2 Sol` (Recommended) · `GPT-6.3 Astra`
 - **Effort:** `high` (Recommended) · `xhigh` (complex, multi-step work) ·
   `max` · `medium` (small, clear tasks)
 - **Speed:** `Standard` (Recommended) · `Fast` (about 2x faster, uses more of
