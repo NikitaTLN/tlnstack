@@ -237,6 +237,9 @@ apply_target() {
 }
 
 link_self() {
+  # Git Bash's `ln -s` would replace the bootstrap's launcher with a copy of this
+  # script, which can't find the repo.
+  case "$(uname -s 2>/dev/null || echo unknown)" in MINGW*|MSYS*|CYGWIN*) return 0 ;; esac
   [ -d "$BIN_DIR" ] || mkdir -p "$BIN_DIR" 2>/dev/null || return 0
   local link="$BIN_DIR/tlnstack"
   if [ "$(readlink -f "$link" 2>/dev/null || true)" != "$self" ]; then

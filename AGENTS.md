@@ -54,7 +54,8 @@ unchanged, to every harness:
   `~/.t3/userdata/secrets/`, `publish.token`, and `*.env` with real values stay
   out. See `docs/credentials.md`.
 - Scripts run on Linux, macOS (bash 4+ from Homebrew, BSD tools), and Git Bash
-  on Windows. No GNU-only flags without a fallback.
+  on Windows. No GNU-only flags without a fallback. In Git Bash `ln -s` copies;
+  put commands on `PATH` with the bootstrap's `install_command`.
 - Keep `agents/AGENTS.md` harness-agnostic: no Claude-only or Codex-only tool
   names outside the T3 Code section, which is explicitly about T3 Code.
 - One canonical copy. If a rule belongs to everyone, it goes in

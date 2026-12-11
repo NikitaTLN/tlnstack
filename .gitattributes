@@ -1,0 +1,3 @@
+# Git for Windows defaults to autocrlf=true, which breaks bash scripts and
+# changes the installed copies. Keep LF everywhere.
+* text=auto eol=lf

@@ -7,7 +7,7 @@ way as the others. This is the checklist, in order.
 
 Install these, then continue. Versions are the ones on `alarm`; newer is fine.
 **On macOS**, follow [`macos.md`](macos.md) instead; it covers Homebrew, Xcode,
-bash 4, and the desktop apps.
+bash 4, and the desktop apps. **On Windows**, follow [`windows.md`](windows.md).
 
 | Tool | Why | Install |
 | --- | --- | --- |

@@ -8,6 +8,7 @@ Tailnet: `tailadf79f.ts.net` (Tailscale). MagicDNS names end in
 | `macbook-air-nikita` | macOS (Apple Silicon M2) | — | **Main system** on the MacBook Air. Xcode/iOS, T3 Code (TLN2Code), Claude and Codex desktop apps. Same laptop as `alarm`. | `macbook-air-nikita.tailadf79f.ts.net` |
 | `alarm` | Arch Linux ARM (Asahi, aarch64) | `w1dget` | The Linux side of the MacBook Air (dual boot). T3 Code (TLN2Code AppImage), Claude Code, Codex, OpenCode. | `alarm.tailadf79f.ts.net` |
 | `w1dget` | Windows | `nikit` | Windows PC for `onlytuz` native builds and iRacing tests. | `w1dget.tailadf79f.ts.net` |
+| `desktop-rhpcebo` | Windows 11 (x64) | `beezv` | Windows PC, set up 2026-11-24 with native sign-in. All projects, Claude and Codex. Setup: [`windows.md`](windows.md). | `desktop-rhpcebo.tailadf79f.ts.net` |
 | `raspberrypi` | Linux (Ubuntu, aarch64) | `pi` | CLI proxy hub. Serves Claude Code and Codex on port `8317` (https). Runs upstream T3 Code (nightly) as a service, Claude Code, Codex, tlnstack, tstack. | `raspberrypi.tailadf79f.ts.net` |
 | `omarchy-1` | Linux | — | Secondary Linux box. | `omarchy-1.tailadf79f.ts.net` |
 | `iphone-15-pro` | iOS | — | T3 Code mobile client. | — |
@@ -15,7 +16,7 @@ Tailnet: `tailadf79f.ts.net` (Tailscale). MagicDNS names end in
 `alarm` and `macbook-air-nikita` are one MacBook Air (13-inch, M2, 2022), so
 only one is online at a time. macOS setup: [`macos.md`](macos.md).
 
-Other tailnet devices (`nixos-btw`, `desktop-rhpcebo`, `omarchy`) are not part
+Other tailnet devices (`nixos-btw`, `omarchy`) are not part
 of the current stack.
 
 ## Paths
